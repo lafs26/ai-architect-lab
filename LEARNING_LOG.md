@@ -19,6 +19,13 @@ Template:
 
 ## Entries
 
+### 2026-12-12: Session 21 - From LSTMs to Transformers
+
+- **What I studied:** Class recording 21 (LSTM spam classifier lab). Full notes in `notes/session-21-lstm-to-transformers.md`.
+- **Key takeaways:** RNN memory limit led to LSTM gates. Text becomes integer sequences via Tokenizer and pad_sequences before an Embedding layer. Same spam dataset as Naive Bayes.
+- **Open questions:** Model build and training not in this recording. Transformer material not covered yet.
+- **Next step:** Get the model-building section and check Drive folders "26th sep -LSTM" and "06th dec -transformer architecture".
+
 ### 2026-12-06: Repo setup
 
 - **What I studied:** Set up this learning log in the `ai-architect-lab` repo.
