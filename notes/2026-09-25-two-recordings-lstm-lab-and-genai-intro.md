@@ -1,571 +1,145 @@
-# Learnbay GenAI: Two Recordings dated 25 Sep 2026 (combined study document)
+# Study Guide: 25 Sep 2026 Learnbay GenAI Recordings (LSTM Lab to Attention)
 
-**Course:** LearnBay / Learnvista GenAI program, instructor Swapna. Module "LB_GenAI_4thjuly_WKND_MR_26", LMS course 222503, Class Recordings.
+**Course:** LearnBay / Learnvista GenAI, instructor Swapna. LMS module LB_GenAI_4thjuly_WKND_MR_26.
 
-**The two recordings:**
+**Sources.** Two recordings, read from their full transcripts. The first is the 8:30–9:30 class, titled "GenAI DL" (1h 8m). It covers the end of the deep-learning module and the start of the LSTM spam-classifier lab. The second is the 9:30–12:00 class, titled "GenAI" (2h 33m). It finishes the lab and then introduces attention, self-attention and the transformer. The LMS lists both under 25 Sep; the player titles say 26 Sep. The matching Drive folders are "26th sep -LSTM" and "26thsep - GENAI INTRO" (also "27th sep - GENAI INTRO-2" for the next class). Their contents need a Google sign-in, so this guide is built from the transcripts only.
 
-| | Recording A | Recording B |
-|---|---|---|
-| LMS title | "GenAI DL by Swapna" | "GenAI by Swapna" |
-| Scheduled slot | 8:30 AM to 9:30 AM | 9:30 AM to 12:00 PM |
-| Video length | 1:08:01 | 2:33:05 |
-| Transcript coverage | 00:00 to 67:55 (ends at a platform glitch) | 00:02 to 152:57 (complete) |
-| Transcript size | 36,170 characters | 116,384 characters |
-| Topic | Last DL class: LSTM spam-classifier lab, up to the tokenizer and setup problems | Finishes the LSTM lab (padding, embedding, LSTM, Dense, compile, train, test), then the bridge from LSTM to attention, self-attention, transformers and LLMs |
-
-**Dates to confirm:** The LMS Sessions list places both recordings under "Sep 25, Friday". The player titles read "26-Sep-2026". This document uses the 25 Sep label from the list, as requested. Check the date against your calendar.
-
-**Drive cross-reference:** The shared Drive folders could not be read. The browser is not signed in to Google. The instructor said each day has a Drive folder with a Word file called "temp code" that holds the code pasted line by line. The notes below are from the transcripts only.
-
-**Transcript caveats:** These are auto-generated captions. Some names and terms are garbled. Examples: "LSDM" for LSTM, "Bandu" for the 2014 attention author, "Wingit" for a Windows command, and "13019" for a sequence of IDs. Numbers read aloud are given here as the instructor spoke them. Code was described, not shown in the captions, so code is not reproduced from the class.
-
-**How to read this document:**
-- Sections 1 to 6 are taught content, from the recordings. Section 6 lists setup and troubleshooting.
-- Section 7 lists open questions and gaps.
-- Section 8 is my addition, labelled as such. It is not from the class.
-- Section 9 lists next steps.
+**How to read this.** Prose explains what was taught. Anything marked **[Added]** is my extension, to make the concept interview-ready. It is not from the class. Transcript captions are auto-generated, so a few names and numbers are garbled; the guide gives the meaning, not the garbled text.
 
 ---
 
-## 1. Session map: where each topic starts and stops
+## Part 1: The Bridge From Deep Learning to Language Models
 
-### 1.1 Recording A (8:30 to 9:30 AM DL class, 1:08:01)
+The class opened by placing the lab in context. The instructor described three stages of language modelling: basic statistical models built on machine learning, deep-learning models such as RNNs and LSTMs, and today's large language models. The sequence of model families taught was the name-based model, the ANN, the RNN, the CNN, and then the LSTM. The CNN was described as mainly an image tool, so it sits to the side of the text lineage. The purpose of the lab was not to write LSTM code for production, which the instructor said nobody does today against current GPT, Claude or Gemini models. The purpose was to make the vector-based representation of text concrete before moving on.
 
-| Timestamp | Topic | Notes |
-|---|---|---|
-| 00:00 to 06:10 | Opening and attendance | Greetings. Late joiners asked to wait. |
-| 06:10 to 06:35 | Class purpose | Last DL class today, then the transition to GenAI. |
-| 06:35 to 07:02 | Greetings and attendance | Names read out. |
-| 07:02 to 08:17 | Recap of the previous class | Name-based model, a note on word-to-vector, and "one small piece of LSTM work" before GenAI. |
-| 08:17 to 09:24 | Lesson plan | Finish LSTM today, then show how LSTM led to LLMs. |
-| 09:24 to 09:42 | Drive link | Shared for the class material. |
-| 10:15 to 12:34 | LSTM recap and text-to-number history | RNN memory limit, LSTM gates, Bag of Words, TF-IDF, embedding layer. |
-| 12:34 to 13:44 | Imports | Pandas, string, train-test split, Tokenizer, pad_sequences, Sequential, Embedding, LSTM, Dense. |
-| 13:44 to 15:17 | Dataset | Same spam/ham dataset as the Naive Bayes class. |
-| 15:17 to 17:08 | Label encoding and null removal | Spam and ham become 0 and 1. Null rows removed. |
-| 17:08 to 17:47 | X and y | Message text is X. Label is y. |
-| 17:47 to 18:01 | Train-test split | 80/20. |
-| 18:32 to 19:41 | TensorFlow not found | Fix: pip install tensorflow, then restart the kernel. |
-| 19:56 to 25:14 | Tokenizer | Vocabulary, word index, frequency, num_words=5000, fit_on_texts on training text. |
-| 25:29 to 29:34 | Kernel crashes and Python version | Crashes traced to Python version. Versions 3.13.x reported working. |
-| 29:34 to 37:41 | Separate environment and kernel switch | Create a separate environment. Change the notebook kernel. |
-| 40:09 to 50:40 | Screen-share and IDE problems | Jupyter, VS Code and Colab troubleshooting one student at a time. |
-| 50:40 to 52:50 | Windows command in Jupyter | A Windows command failed in a Python notebook. Remove it. |
-| 52:50 to 56:32 | Re-create the environment | Python 3.11 used for one student. Pandas version issues. |
-| 56:32 to 61:37 | TensorFlow warnings | Deprecation warnings are not errors. Ignore them if the import works. |
-| 61:49 to 62:48 | Pandas install and yellow code | Install a compatible pandas. Yellow-highlighted code in the Drive file for the version fix. |
-| 62:48 to 65:33 | Remaining individual issues | Students still stuck. |
-| 65:33 to 67:55 | Platform glitch and rejoin | Session ended. Students asked to rejoin through a new link. |
+**[Added]** The three stages map roughly to bag-of-words and TF-IDF with linear models, sequence models with learned embeddings, and transformer-based pretrained models. Knowing this chain lets you answer "why did the field move to transformers" with a concrete argument rather than a slogan.
 
-### 1.2 Recording B (9:30 to 12:00 PM GenAI class, 2:33:05)
+## Part 2: Text Representation, From Bag of Words to Embeddings
 
-| Timestamp | Topic | Notes |
-|---|---|---|
-| 00:02 to 05:19 | Opening, late joiners, install issues | Some students still stuck on installs. |
-| 05:19 to 06:00 | Recap and Drive link | LSTM was the blocker; now moving to GenAI. |
-| 06:00 to 06:44 | Imports and data steps recap | Data loaded, labels encoded, nulls removed, split done. |
-| 06:44 to 08:10 | Tokenization: building the vocabulary | IDs and frequencies. Top 5,000 words. |
-| 08:26 to 09:12 | Hold for newer students | DL spill-over explained. |
-| 09:12 to 15:48 | Text to sequences and word index | Printing word_index. ID sequences. Frequency. |
-| 16:17 to 20:18 | Padding, part 1 | Equal input length, maxlen 50, truncation, zeros. |
-| 20:18 to 23:09 | Padding, part 2 | Pre-padding. Train-test ratio. Summary. |
-| 23:22 to 24:02 | Model building begins | Sequential model. |
-| 24:02 to 27:32 | Embedding layer | input_dim=5000, output_dim=32. Learned vectors. |
-| 27:32 to 30:00 | LSTM layer | 32 memory units. Sequential processing. |
-| 30:00 to 30:41 | Choosing 32 | Trade-offs of more or fewer units. |
-| 30:41 to 31:23 | Dense output layer | One unit, sigmoid, binary spam/ham. |
-| 31:23 to 32:16 | Pause for doubts | Hold until the model is complete. |
-| 32:16 to 33:44 | Compile | Loss, Adam, accuracy metric. |
-| 33:44 to 35:26 | Train and test | Five epochs. Test accuracy 98%. Sample prediction. |
-| 35:26 to 44:31 | Doubts: tokenizer vs embedding | IDs are not vectors. Embedding learns vectors. |
-| 44:31 to 46:14 | Padding analogy | Why LSTM needs equal lengths. |
-| 46:14 to 47:24 | Output dimension choice | 32 is a reasonable default. 64 is possible. |
-| 47:24 to 49:15 | Sigmoid threshold and training numbers | 0.5 used as a convention. Accuracy rising over five epochs. |
-| 49:15 to 50:16 | Output dimension and evaluation | Accuracy printed after evaluation. |
-| 50:16 to 55:39 | More doubts: columns and vocabulary | Tokenizer only sees text. Embedding only sees IDs. |
-| 55:59 to 57:04 | Break | About 15 minutes. |
-| 57:17 to 60:25 | Padding and mask_zero | Zeros can be masked so the model ignores them. |
-| 60:40 to 61:15 | Roadmap | Prompt engineering, LangChain, RAG, multi-modal RAG, agentic AI. |
-| 61:27 to 62:14 | Dropout | Optional. A dropout of about 0.2 can be added. |
-| 62:30 to 66:14 | Course expectations and why LSTM was shown | Code is not the main goal. Concepts are. |
-| 66:14 to 68:11 | Reassurance for late joiners | Recordings to revisit. |
-| 68:11 to 73:26 | Students rejoining; late-joiner remarks | Captions show a gap. The session resumes at 73:26. |
-| 73:26 to 74:27 | Resume | Roll call. |
-| 74:27 to 81:11 | Class operations | Chat for questions. Daily Drive folder. Temp code document. Hours. |
-| 81:11 to 81:58 | Session plan | Today: history of GenAI. |
-| 81:58 to 90:30 | Model lineage and LSTM limits | Name-based, ANN, RNN, CNN, LSTM. LSTM limits. |
-| 90:45 to 95:41 | Attention Is All You Need | 2017 paper. 2014 attention work. Google research authors. |
-| 96:21 to 98:10 | Concept flow | Attention, self-attention, MHA, transformer, LLM. |
-| 98:10 to 101:49 | Model vs application | GPT-4o mini, Gemini Flash, Sonnet, ChatGPT, Claude, Codex. |
-| 101:49 to 102:46 | Training data, release and cutoff dates | Why models have knowledge cutoffs. |
-| 102:46 to 104:16 | Connecting the dots | AI → generative AI. The transition chain. |
-| 104:16 to 106:30 | Why LSTM and RNN still exist | Small data and sequential processing. |
-| 106:30 to 107:30 | LSTM drawbacks, summarised | Slow, context lost, compute, GPU. |
-| 107:30 to 118:31 | Attention | Focus on important words. Scores. Interview analogy. QKV deferred. |
-| 118:31 to 120:24 | Traditional models treat all words as equal | Memory burden. |
-| 120:38 to 123:42 | Attention is largely sequential | Why that is slow. |
-| 123:57 to 129:22 | Self-attention | Each word relates to the others in parallel. Analogies. |
-| 130:03 to 132:28 | Worked example: "the animal didn't cross the road..." | Resolving "it". |
-| 132:40 to 134:55 | Parallel processing and the sequence of concepts | Attention vs self-attention. |
-| 134:55 to 136:24 | Data size vs computation | Win-win. |
-| 136:37 to 138:21 | Tomorrow's plan | MHA, transformer architecture brief, QKV brief. |
-| 138:35 to 141:41 | Course roadmap and prompt engineering | Next week prompt engineering. Stable diffusion, RAG, LangChain, evaluation, Hugging Face, low-code. |
-| 141:41 to 144:52 | Tools and budget | No building an LLM from scratch. OpenAI API key. Budget guidance. |
-| 144:52 to 145:31 | Drive link unchanged | Same link for this course. |
-| 145:31 to 149:16 | Q&A on enterprise tools and free tiers | Free versions used in class. Mistral API question. |
-| 149:16 to 150:22 | Tools in class | Jupyter, Colab, VS Code. |
-| 150:22 to 152:29 | Python version and kernel issues | Deprecation vs error. Restart kernel. |
-| 152:29 to 152:57 | Close | Upload of material to Drive. |
+The lesson began with the constraint that every model, from a Naive Bayes classifier to an LSTM, needs numbers rather than raw text. The instructor walked through the history: bag of words counts whether words appear and how often, TF-IDF adds a weight that rises for words frequent in one document but rare across the corpus, and Word2Vec, covered in the previous session, learns dense vectors from context. The LSTM adds one more step inside the network itself, an embedding layer. The class framed this as the same job done by the earlier methods, but learned end to end during training instead of computed beforehand.
 
-### 1.3 Joint timeline (how the lab was split across the two recordings)
+**[Added]** The key distinction for interviews is between sparse and dense representations. Bag-of-words and TF-IDF vectors are sparse, with one dimension per vocabulary word, and they ignore word order. Word2Vec and embedding layers produce dense vectors, usually tens to thousands of dimensions, where similar words land near each other. Embeddings learned inside a task model adapt to that task; pretrained embeddings carry general meaning but may need adaptation.
 
-- Recording A ends the setup and the tokenizer explanation.
-- Recording B continues from text-to-sequences, then padding, then the model layers, compile, training, and test accuracy.
-- In short, the complete LSTM spam classifier is split across the two recordings. Neither one alone covers the whole lab.
+## Part 3: The Spam Dataset and Preprocessing
 
----
+The dataset was the spam/ham message set used in the Naive Bayes class, so students could compare the two approaches on the same data. Preprocessing followed the familiar steps. The label was encoded as numbers, with spam as 1 and ham as 0, so the output could be a probability. Rows with null values were removed. The message text became the input X and the label became the target y. The data was then split 80/20 into training and test sets. The instructor stressed that the split comes before the tokenizer is fitted, so the vocabulary learns only from training data. The class also noted that the proportion is a choice, with training usually the larger part.
 
-## 2. Recording A: detailed content by topic
+**[Added]** Fitting any preprocessing step on the full dataset leaks information from the test set into the model. Keep the order strict: split first, then fit the tokenizer, the scaler or the encoder on training data only, then transform both sets with the fitted object.
 
-### 2.1 Where this class sits in the course (06:10 to 09:24)
-- This was described as the last DL class. The GenAI section starts after it.
-- The instructor said the DL material was spilling over from the previous week. A personal commitment had delayed the last session.
-- Students who missed the intro were told to watch earlier recordings.
-- The plan for this class was to finish LSTM with code first, then show what led to LLMs. The instructor said it is important to see the reason before jumping to LLMs.
+## Part 4: The Tokenizer and Building a Vocabulary
 
-### 2.2 Recap of LSTM and text representation (10:15 to 12:34)
-- **Why LSTM came:** RNNs had limited memory. LSTM added a gate structure: a forget gate, and a remember or input gate. The gates decide what to keep.
-- **Text history, as taught:**
-  1. Bag of Words: counts word presence and frequency.
-  2. TF-IDF: adds weighting, so words that are more informative get more weight. The instructor said TF-IDF was often used with DL models.
-  3. Neural networks take numbers, not raw text, so text must be converted first.
-- **Embedding layer:** the instructor described it as part of the LSTM model that converts text into vectors. The same conversion job as Bag of Words, TF-IDF or Word2Vec.
+The tokenizer was created with a vocabulary limit of 5,000 words. The instructor explained that fitting the tokenizer on the training text does not convert anything at that stage. It builds a dictionary: each distinct word receives an integer ID, and the tokenizer keeps a count of how often each word appears. Because the limit is 5,000, only the most frequent words are kept, and rarer words are dropped. Stop words, which add little meaning, were described as candidates to ignore. The instructor explained the worked example of the phrase "free call now win cash prize", where each new word gets the next ID and a repeated word increases its frequency. The instructor said the exact counting details are not something to memorise for this lab. The important idea is that the vocabulary is a finite list, and anything outside it has no ID.
 
-### 2.3 Imports (12:34 to 13:44)
-- Pandas and string for data handling.
-- train_test_split for the split.
-- Tokenizer and pad_sequences, which were described as new.
-- Sequential for the model, and Embedding, LSTM and Dense as the model layers.
-- The instructor said the imports would be explained at the point of use.
+**[Added]** Real systems use subword tokenizers, not whole-word vocabularies. Byte-pair encoding and WordPiece split rare words into smaller pieces, so the vocabulary stays fixed in size while unseen words can still be represented. This is how modern LLMs avoid the unknown-word problem the 5,000-word cap creates. In production, the tokenizer is part of the model: a model trained with one vocabulary cannot be served with another.
 
-### 2.4 Dataset and preprocessing (13:44 to 18:01)
-- Dataset: the spam/ham file from the Naive Bayes class. Students were told to save it in the same folder.
-- Label encoding: spam and ham become 0 and 1.
-- Null values are removed.
-- X is the message text and y is the label.
-- Train-test split: 80/20.
-- The instructor said the earlier Naive Bayes preprocessing steps were basic Python that students should already know.
+## Part 5: Text to Sequences
 
-### 2.5 TensorFlow import problem (18:32 to 19:41)
-- Error: module not found for TensorFlow.
-- Fix given: `pip install tensorflow`, then restart the Jupyter kernel.
-- Students were asked to report any TensorFlow issue.
+After the vocabulary exists, the second step converts each sentence into a list of IDs. The instructor showed the word index, where "I" maps to a small number and "to" to another, and he demonstrated converting "I will call" into the list of IDs for those three words. The raw text is no longer what the model sees; the model sees the integer sequence. The same mapping is applied to the training and test texts, using the vocabulary learned from training. The instructor reminded students that the model cannot read the word "Ravi" or "cash" directly; it reads the number assigned to that word.
 
-### 2.6 Tokenizer (19:56 to 25:14)
-- Tokenizer created with num_words=5000. It keeps the top 5,000 most frequent words.
-- fit_on_texts learns the vocabulary from the training text. The instructor said it does not convert text at this step. It builds the dictionary.
-- **Word index:** each word gets an integer ID.
-- **Frequency:** a count of how often each word appears.
-- Worked example from the class: "free call now win cash prize". Each new word is given the next ID. A repeated word such as "prize" or "cash" gets its count increased.
-- The instructor said frequency details need not be memorised (repeated in Recording B, 15:22). Focus on what the tokenizer is for.
-- The instructor said fit_on_texts is passed the training split, not the full dataset. The sequence conversion is in Recording B.
+## Part 6: Padding
 
-### 2.7 Kernel crashes and Python version (25:29 to 29:34)
-- Kernel crashed when TensorFlow was imported in some students' environments.
-- The instructor suggested the Python version was the cause.
-- Version 3.13.x was reported as working for at least two students. Version 3.11 was tried later for one student.
-- The instructor said a separate environment is a better practice than a shared base environment.
+The LSTM layer requires every input sequence to have the same length, because it processes a batch as a fixed-shape tensor. Sentences differ in length, so the code fixes a maximum length, which the instructor set to 50 tokens. Shorter sequences are padded with zeros, and longer sequences are truncated. The instructor described pre-padding, where the zeros are added at the front and the real tokens sit at the end. He stressed that the 50 refers to tokens, which are usually words, not characters. He also gave a concrete example: a five-token sentence in a fifty-slot input gets forty-five leading zeros. The choice of maximum length depends on the dataset. Padding does not carry meaning; it is only a way to make the shapes match.
 
-### 2.8 Separate environment and kernel switch (29:34 to 37:41)
-- Install the packages in the new environment.
-- After the install, switch the notebook kernel to the new environment. The kernel selector is at the top of the notebook.
-- Open a new notebook in the new kernel. Do not keep running the old notebook.
-- Remove stale files and restart Jupyter if needed.
+**[Added]** Two consequences matter in practice. First, truncation silently discards information, so measure how many messages exceed the limit before choosing it. Second, the zeros are a real input unless masked. The instructor raised masking later (see Part 9). Pre-padding is often preferred for recurrent models because the last positions, where the model's final state is read, then hold real tokens.
 
-### 2.9 Screen-share, IDE and Colab issues (40:09 to 50:40)
-- Some students had screen-share problems. Attendee screen sharing was blocked by the host settings. The instructor gave access.
-- VS Code terminal and Jupyter gave different results for different students.
-- For one Colab user, the instructor sent a separate step list: restart the runtime, then import TensorFlow.
-- The instructor said the same commands can behave differently depending on the machine.
+## Part 7: The Model: Sequential, Embedding, LSTM and Dense
 
-### 2.10 Windows command in a notebook (50:40 to 52:50)
-- One command failed with "command not found". It was a Windows command-line tool (captioned as "Wingit").
-- The instructor said it is not Python and will not work in a notebook. Remove that line and use the Python or pip commands.
+The model is built with Sequential, which stacks layers one after another. The first layer is the Embedding. It takes the integer IDs and returns a vector per word. The instructor set the input dimension to 5,000, which must match the vocabulary size, and the output dimension to 32, which is the length of each word's vector. The values in those vectors are not fixed; they are learned during training, so the model shapes each word's representation to help it predict spam or ham. The instructor said this is a step beyond Word2Vec because the vectors are trained for the task rather than computed separately.
 
-### 2.11 Environment rebuild, Python 3.11, pandas (52:50 to 56:32)
-- One student's rebuild used Python 3.11.
-- Pandas errors appeared for some students. The instructor said the newest pandas also worked for some.
-- The instructor said downgrading is not mandatory. Each system is different.
-- The instructor asked students to find out which Python version TensorFlow is using on their machine.
+The LSTM layer comes next, with 32 units. The instructor described it as reading the padded sequence one word at a time, keeping a memory that is updated at each step and carrying the relationships it learns across the sentence. The gates, which he recalled from the previous class, decide what to forget and what to write into memory. The number 32 was framed as a balance: more units give more capacity but more computation and a higher risk of overfitting, and fewer units may underfit. The instructor said 64 or 128 are valid choices, and that 32 was chosen to keep the demo fast.
 
-### 2.12 Warnings and pandas (56:32 to 62:48)
-- Deprecation warnings are not errors. If the import works, ignore them.
-- Errors are shown in red. Warnings are not (repeated in Recording B, 151:35).
-- Pandas install was given as a fix for a version mismatch.
-- The yellow-highlighted code in the Drive file was described as the fix for students with Python-version problems.
+The last layer is a Dense layer with a single output and a sigmoid activation. A sigmoid squashes the output into a value between 0 and 1, which the instructor treated as the probability of spam. He described the classification rule as a threshold, using 0.5 as the default cut-off: above 0.5 is spam, below is ham. He said the threshold can be raised or lowered depending on how much perfection is needed.
 
-### 2.13 Remaining students and the platform glitch (62:48 to 67:55)
-- A few students were still stuck on installation.
-- At about 65 minutes the platform link failed. The instructor ended the session and asked students to rejoin through a new link on the dashboard.
-- The recording ends at 67:55, before the LSTM model was built.
+**[Added]** The LSTM's gates work as follows. The forget gate decides how much of the previous memory to keep, the input gate decides how much of the new word to write, and the output gate decides how much of the memory to expose. Each gate is a sigmoid applied to a learned combination of the current input and the previous hidden state. The cell state is a separate memory path that can carry information across many steps with little distortion, which is why LSTMs handle longer dependencies better than plain RNNs. Dropout can be added after the LSTM to randomly switch off connections during training, which reduces overfitting. The instructor mentioned a dropout of about 0.2 as an option.
+
+## Part 8: Compile, Train and Test
+
+The model is compiled with a binary cross-entropy loss, which is the standard loss for a two-class problem with a sigmoid output. It uses the Adam optimiser, a version of gradient descent that adapts the learning rate for each parameter. Accuracy is the reported metric. The instructor said the loss and optimiser were covered in the earlier machine-learning and deep-learning classes, so he did not revisit them in depth.
+
+Training ran for five epochs. Each epoch is one full pass over the training data, with weights updated after batches. The instructor read out training accuracy rising from about 89.7% in the first epoch to about 99.5% by the last, while the loss fell. The test accuracy came out at about 98%. He then fed in new messages, including "Congratulations. You won a cash prize.", and the model labelled it spam.
+
+**[Added]** A 98% accuracy is not enough to report on its own. Spam is usually imbalanced, so a model that always answers ham could score high. Report precision (of the messages flagged as spam, how many really were), recall (of the real spam, how much was caught), F1, and a confusion matrix. Choose the threshold by the relative cost of a false positive, a legitimate message sent to spam, against a false negative, spam reaching the inbox. Also watch for a gap between training and test accuracy, which signals overfitting.
+
+## Part 9: Doubts Raised in Class
+
+Several questions came up, and the instructor answered them in turn. The clearest concerned the difference between the tokenizer and the embedding. The tokenizer assigns an arbitrary ID to each word; the number carries no meaning, just as a student ID does not describe the student. The embedding takes that ID and returns a 32-number vector, learned during training, that represents the word's role in the task. The embedding receives only IDs, never words.
+
+On padding, the instructor used the analogy of a class photo in which children of different heights stand on stools or kneel so they look the same height. Padding does the same job for sequences of different lengths.
+
+On the output dimension, the instructor said 32 is a default that can be changed, and the number is not derived from the data. A student asked whether the model learns from every column; the answer was that the tokenizer only sees the text column, so extra columns do not change the vocabulary. The model learns only from the word IDs it receives.
+
+On masking, the instructor worked the example of "win and cash" with IDs 4 and 5 padded to length five, giving 0 0 0 4 5. Without masking, the model treats the three zeros as real tokens and spends computation on them. Setting mask_zero to true tells the layers to ignore those positions. He presented masking as an option to weigh rather than a requirement.
+
+## Part 10: Common Setup Problems and Their Fixes
+
+Much of the first recording was spent on the environment, and it is worth knowing for real projects. TensorFlow was not found in some kernels, fixed by installing it and restarting the kernel. Kernels crashed on import, traced to Python version: 3.13.x worked for some students, and 3.11 was used by another. The instructor recommended a separate environment per course, not the shared base environment. After installing packages, students had to switch the notebook kernel to the new environment and open a fresh notebook. A Windows command-line tool, shown as "Wingit" in the captions, failed in a notebook and had to be removed. Pandas version mismatches were fixed by installing a compatible version. TensorFlow warnings are deprecation notices, not errors; red text is the error. Colab users were told to restart the runtime before importing TensorFlow. A float-object error in one tokenizer step was traced to a skipped preprocessing cell, fixed by restarting the kernel and running cells in order.
+
+**[Added]** These issues are the everyday form of reproducibility. Record the Python and package versions that work, pin them in a requirements file, and use one environment per project. "It works on my machine" is the most common failure in team settings.
+
+## Part 11: Attention
+
+The second recording opened the core of the course. The instructor framed the problem: LSTMs read text sequentially, so they slow down as texts grow, they lose context over long inputs, and they need more computation as data increases. He stressed that the LSTM was not the failure; the failure came from data size growing faster than sequential processing could handle.
+
+Attention addresses this by letting the model focus on the important words rather than trying to remember everything. The instructor's analogy was revising for an interview: after reading three long books, you do not reread them all the night before; you go back to your key notes. Attention reads the whole input, then assigns each word a score or weight that says how much it matters to the current task. For the sentence "The movie was very good", the instructor showed "movie" and "good" with high weights, "the" with a low weight, and "very" in the middle. Words such as "the", "and" and "was" carry little information and receive low weight.
+
+The instructor noted that TF-IDF also weights words, but attention computes its weights from context: the same word can get a different weight in a different sentence. He said the mathematics behind the scores is called Query, Key and Value, and that he would explain it in a later class, once students had the concept. The full expansion was given as query, key, value.
+
+**[Added]** The standard formulation is scaled dot-product attention: the scores are a dot product of the query with each key, divided by the square root of the key dimension, passed through a softmax so the weights sum to one, and then used to take a weighted sum of the values. Dividing by the square root of the dimension keeps the dot products from growing large, which would push the softmax into regions with tiny gradients. The softmax turns raw scores into a probability distribution over the words.
+
+## Part 12: Self-Attention and Parallel Processing
+
+The next step was self-attention, which the instructor described as the key innovation. In self-attention, every word looks at every other word in the same sentence, including itself, to decide how they relate. The important change is that this happens in parallel: all the words are processed together rather than one after another. The instructor said plain attention, as first used on top of recurrent models, was still largely sequential, so it inherited the speed problem. Self-attention removed that bottleneck.
+
+He offered two analogies. In the first, a student works out their rank by comparing with classmates, like a GPA, instead of waiting for a teacher to assign the rank. In the second, attention is a teacher deciding which students are good, while self-attention is each student deciding their position relative to the rest of the class. The point in both is the same: the word derives its meaning from its relationship with the other words.
+
+The worked example was the sentence "The animal didn't cross the road because it was tired." The question is what "it" refers to. Self-attention scores the candidates. The instructor gave "animal" a high relevance, around 90%, and "road" a much lower one, roughly 50 to 60%, so the model resolves "it" to "animal". He noted that plain attention can reach the same answer, but self-attention does so in parallel, which is much faster on long inputs, such as a question of fifteen lines.
+
+**[Added]** In a decoder-only LLM, self-attention is masked so a word can attend only to earlier words. That is what makes next-token generation possible. Encoders such as BERT use bidirectional self-attention, where every word sees the whole sentence. Cross-attention, which lets a decoder attend to an encoder's output, is the mechanism of the original machine-translation transformer and is also used in multimodal models.
+
+## Part 13: Multi-Head Attention and the Transformer
+
+The instructor said multi-head attention would be the subject of the next session, and he gave only the framing. Multi-head attention runs several self-attention operations in parallel, each with its own query, key and value projections, so that different heads can capture different relationships, such as grammar, position or meaning. Their outputs are concatenated and projected back to the model dimension.
+
+The transformer is the architecture that puts self-attention to use. The instructor described it as an encoder, which builds representations of the input, and a decoder, which generates the output. He stressed the distinction he wanted students to hold onto: the transformer is the architecture, self-attention is the concept, and large language models are trained transformers. He said positional encoding and the internal layers would be covered in depth later, because the architecture is too heavy to start with.
+
+**[Added]** A transformer block is self-attention followed by a position-wise feed-forward network, with residual connections and layer normalisation around each. Positional encoding is needed because self-attention on its own ignores word order; the model would treat "dog bites man" and "man bites dog" identically without it. Learned or sinusoidal positional encodings are added to the embeddings to supply order.
+
+## Part 14: From Attention to BERT, GPT and LLMs
+
+The history traced by the instructor ran from the 2014 attention work, whose lead author is captioned as "Bandu", to the 2017 paper "Attention Is All You Need" from a Google research team. The instructor first said 2018 and corrected himself to 2017. He called the 2017 paper the turning point, because it showed attention could replace recurrence entirely.
+
+Two transformer families were named. BERT, from Google, is encoder-based and suits understanding tasks such as classification, sentiment and search. GPT, from OpenAI, is decoder-based and suits generation, such as writing and conversation. The full forms were given as Bidirectional Encoder Representations from Transformers and Generative Pre-trained Transformer. The instructor separated models from applications: ChatGPT and Claude are applications, while GPT and Claude models such as Sonnet are the underlying models. Every model has a training cutoff, so it does not know events after its training data ends.
+
+**[Added]** The main training regimes are pretraining, where the model learns general language from very large text by predicting the next token in decoders or masked tokens in encoders, and fine-tuning, where a pretrained model is adapted to a narrower task with labelled data. Instruction tuning and reinforcement learning from human feedback then shape a base model into an assistant. Most engineering work uses a pretrained model through an API, prompting, retrieval, or fine-tuning, rather than training from scratch, which the instructor also said is not practical for this course.
+
+## Part 15: What an LLM Does and Where It Fails
+
+The instructor described an LLM as a model trained on very large text, whose core mechanism is next-token prediction. Text is split into tokens, and the model estimates which token is most likely to come next given the context. He used the example of "I like to drink ___ every evening", where coffee, tea and milk are candidates, and the context ranks them. Generation is repeated prediction.
+
+He listed the main drawbacks. Models hallucinate, producing fluent answers that are wrong. They have guardrails, but users can find ways around them. Anything typed into a hosted service should be treated as potentially exposed. Their knowledge stops at the cutoff. And their answers can miss context or reflect bias in the training data. He said these drawbacks are built in, and that prompting, grounding and guardrails reduce them without removing them.
+
+**[Added]** The usual mitigations are retrieval-augmented generation, which supplies current or private documents at query time and asks for citations; output checks and evaluation sets for factuality; privacy review and redaction before data leaves your environment; and rate and cost controls, since API usage is metered by tokens. Temperature controls randomness in generation: low values give more deterministic output, which is usually what evaluation needs.
+
+## Part 16: Course Direction and Practical Setup
+
+The roadmap given was prompt engineering next, then LangChain, RAG including multi-modal RAG, evaluation metrics, Stable Diffusion and image, audio and video models, Hugging Face, low-code platforms, and agentic AI with LangGraph. The instructor said the coding that matters most for GenAI roles is in RAG and LangChain, while prompt engineering is more about designing prompts. He said low-code tools exist but debugging a production failure still requires understanding the code.
+
+For the practical side, students were asked to buy an OpenAI API key with roughly $10 of credit, which the instructor estimated at about 1,200 rupees for the whole course. Usage is metered by tokens, so the cost depends on use. A credit card is preferred, and a debit card works only if it is internationally enabled; UPI does not work. Free tiers from Gemini were mentioned as alternatives. The instructor said code differs between providers, but the logic is the same, so a student who moves to another API must adapt the calls.
+
+## Part 17: Class Operations
+
+Questions go in the chat rather than the Q&A panel, because the instructor reads the chat. A new Drive folder is created for each class, with a Word document called "temp code" holding the code pasted line by line, and a rough explanatory document is uploaded after each session. The instructor explained only new code in full; repeated code is named and skipped. Weekday sessions run from 8:00 to 10:30, with the final part for questions, and weekend sessions run in the morning. He asked students to revise the recordings rather than expecting full understanding in class.
 
 ---
 
-## 3. Recording B: detailed content by topic
+## Part 18: Concept Chain to Remember
 
-### 3.1 Opening and install issues (00:02 to 06:00)
-- Students who were still stuck with installs were told the instructor would check one-on-one later, or on Monday.
-- The LSTM lab was described as the blocker before moving to GenAI.
-- Students were reminded to save the Drive link.
+Models need numbers, so text goes through a representation step: bag of words, then TF-IDF, then Word2Vec, then learned embeddings. A tokenizer builds a finite vocabulary and maps words to IDs. Padding makes sequences the same length. The LSTM reads the sequence step by step, and its gates decide what to keep. A sigmoid output gives a spam probability. The sequential design became the bottleneck as data grew, leading to attention, which weights words by importance using query, key and value. Self-attention lets every word relate to every other in parallel. Multi-head attention runs several such relations at once. The transformer assembles these into an architecture, and large language models are large transformers trained on large data, used through APIs, prompting and retrieval.
 
-### 3.2 Tokenization: building the vocabulary (06:44 to 08:10)
-- The tokenizer reads the training text and builds a vocabulary.
-- Each word gets an ID and a frequency.
-- The instructor said the vocabulary is limited to the top 5,000 frequent words. Stop words and unwanted words are filtered out.
-- Restated: the step learns the dictionary. It does not yet convert sentences.
+## Part 19: Interview Points
 
-### 3.3 Text to sequences and the word index (09:12 to 15:48)
-- After the dictionary is built, the next step converts sentences into sequences of IDs.
-- Example: "I want cash prize" becomes a sequence of numbers. The raw words are no longer used by the model.
-- The instructor printed `word_index` to show the mapping. For example, "I" was shown as 1 and "to" as 2.
-- The instructor's example: "I will call" was converted to a sequence of IDs. "Will" was shown as 30 and "call" as 19 in the example spoken aloud.
-- The sequences are built for both the training and test text.
-- The instructor said students need not worry about exactly how IDs are computed. The important point is that each word becomes an integer.
+Be ready to explain why LSTMs were replaced. The answer is not that LSTMs were wrong, but that sequential processing and memory limits did not scale with data. Be ready to say what a tokenizer does and what an embedding does, and why they are different. Explain why padding is needed and what truncation costs. Explain attention as weighting by relevance, and self-attention as parallel relation-building. Be able to state that the transformer is the architecture and self-attention the mechanism. Know BERT is for understanding and GPT is for generation. Explain pretraining versus fine-tuning, and the three main LLM risks: hallucination, cutoff and privacy. Finally, be able to discuss evaluation beyond accuracy: precision, recall, F1 and the threshold.
 
-### 3.4 Padding (16:17 to 23:09)
-- LSTM expects every input sequence to have the same length.
-- The instructor used `maxlen` of 50. Sequences shorter than 50 are padded with zeros. Sequences longer than 50 are truncated.
-- Padding was described as pre-padding: zeros are added at the start, so the real tokens stay at the end.
-- The "50" refers to tokens, not characters. A token is usually a word.
-- Example from the class: a sequence of 5 tokens in a 50-length input gets 45 zeros in front.
-- The instructor said the maximum length depends on the dataset. There is no fixed rule.
-- The train-test ratio is up to the practitioner. The instructor said training should usually be larger than testing.
+## Part 20: Open Items
 
-### 3.5 Model building: sequential model and layers (20:32 to 31:23)
-
-**Sequential.** The model is built as a stack of layers, one after the other.
-
-**Embedding layer (24:02 to 27:32).**
-- Input: the integer word IDs from the tokenizer.
-- Output: a dense vector for each word.
-- Settings described: `input_dim` equals the vocabulary size (5000 here). `output_dim` equals the vector length (32 here).
-- The 32 numbers per word are learned during training. Words with similar use should end up with similar vectors.
-- The instructor described this as a step beyond Word2Vec, because the vectors are learned inside the model.
-
-**LSTM layer (27:59 to 30:00).**
-- LSTM(32): 32 memory units.
-- Reads the sequence step by step, word by word.
-- The instructor said more units mean more learning capacity, but also more computation and a risk of overfitting. 32 was described as a balanced default for this demo.
-- Students were told 64 or 128 are possible.
-
-**Dense output layer (30:41 to 31:23).**
-- Dense(1) with sigmoid activation.
-- One output between 0 and 1, which fits binary classification (spam or ham).
-
-**Dropout (61:27 to 62:14).** Optional. A dropout of about 0.2 can be added after the LSTM. It randomly drops some connections during training to reduce overfitting. The instructor said it is optional.
-
-### 3.6 Compile, train and test (32:16 to 35:26)
-- **Compile:** a binary cross-entropy style loss, the Adam optimiser, and accuracy as the metric. The instructor said the loss and optimiser were covered in the earlier ML/DL classes.
-- **Train:** five epochs. The instructor read training accuracy rising from about 89.7% toward 99.5% across the epochs. The loss fell from about 0.31 to about 0.189 as he read it.
-- **Test:** test accuracy of about 98%. The instructor called this very good.
-- **Sample prediction:** the message "Congratulations. You won a cash prize." was classified as spam.
-- The instructor said students should test with more messages.
-
-### 3.7 Doubts: tokenizer vs embedding (35:26 to 44:31)
-- **Tokenizer** gives each word an ID. The ID is a label, not a meaning. The number 130 does not mean anything about "I".
-- **Embedding** takes the integer and returns a vector of 32 numbers. The vector is learned during training, so the model can build meaning.
-- The instructor's analogy: three students have ID numbers. The IDs are only labels. The embedding adds 32 features to each student, such as skills and background.
-- The embedding layer receives the IDs, not the words. It does not know the word "Ravi". It receives one ID and returns a 32-number vector.
-- The instructor said tokenizer and embedding are two steps: first the words become IDs, then the IDs become vectors.
-
-### 3.8 Doubts: padding analogy (44:31 to 46:14)
-- Padding is needed because the LSTM cannot accept inputs of different lengths. It will throw an error.
-- The instructor's analogy: a class photo where students of different heights stand on stools or kneel so they look the same height. Padding is the same idea for sequences.
-
-### 3.9 Output dimension and threshold (46:14 to 49:15)
-- Output dimension of 32 is a choice. 64 is allowed. More dimensions mean more problems and slower training.
-- The sigmoid output is a probability. The instructor used 0.5 as the cut-off for spam. He said students may choose another threshold.
-- The probability score is shown as a prediction value.
-
-### 3.10 Columns, vocabulary and the embedding input (50:16 to 55:39)
-- The tokenizer does not care about columns. It only builds the vocabulary from the text.
-- If the dataset has more columns, the model still receives only the word IDs. It cannot tell which column a word came from unless the design handles that.
-- The output dimension is the length of the vector for each word.
-
-### 3.11 Break (55:59 to 57:04)
-- About 15 minutes.
-
-### 3.12 Padding and mask_zero (57:17 to 60:25)
-- Worked example: "win and cash", with IDs 4 and 5, padded to length 5 as 0 0 0 4 5.
-- The zeros would be turned into vectors, which wastes computation. The zeros can be masked with `mask_zero=True`, so the model ignores them.
-- The instructor said this is one option. Another is to keep the zeros but accept the cost.
-
-### 3.13 Roadmap for the GenAI section (60:40 to 61:15)
-- Next topics, as listed: prompt engineering, LangChain, RAG (including multi-modal RAG), then agentic AI.
-- Also listed: image, audio and video models, Stable Diffusion, evaluation metrics, Hugging Face, low-code and no-code platforms.
-- Vector databases and graph RAG were said to be part of the RAG section.
-- LangGraph was said to be part of agentic AI.
-- The instructor said the course would run about three months on weekends and some weekdays. The schedule was described as weekdays 8:00 to 10:30 and, from the next day, 8:30.
-
-### 3.14 Why LSTM was shown (62:30 to 66:14)
-- The instructor said nobody writes LSTM code today for production. Current GPT, Claude and Gemini models are far larger.
-- The point was to show the chain: bag of words, TF-IDF, Word2Vec, embedding, sequences.
-- The embedding step is the bridge to the vector work in LLMs.
-
-### 3.15 Class operations (74:27 to 81:11)
-- Questions go in the chat. The Q&A panel is not read.
-- Each class day has a Drive folder with a Word file called "temp code". The code for that day is pasted line by line.
-- New or long code is explained in full. Repeated code is only named.
-- A rough line-by-line Word document is uploaded after each session.
-- Doubts are handled at the end, or grouped by topic.
-- Sessions were described as two hours long, with the last half hour used for doubts.
-
-### 3.16 Model lineage: from ML to LLM (81:58 to 90:30)
-- The instructor's three stages: basic language models (ML), distributed language models (DL), and large language models (LLMs).
-- Model progression named: name-based model, ANN, RNN, CNN (mainly image processing), LSTM, then attention and transformers.
-- RNN drawback: no memory. As data size grew, memory issues appeared.
-- LSTM improved memory with gates and a two-memory design (short and long term). It was better than RNN.
-- LSTM drawbacks, as listed:
-  1. Data size grew, and LSTM struggled to keep context over long texts (an entire book was the example).
-  2. Computation and training time grew.
-  3. Processing is sequential, word by word. There is no parallel processing.
-  4. Long-distance dependencies were hard to keep.
-- The instructor said LSTM itself was not the problem. The data growth was.
-
-### 3.17 Attention Is All You Need (90:45 to 95:41)
-- Attention was introduced in 2014 by a paper led by a researcher whose name is captioned as "Bandu". The instructor said this author did not prove everything in the paper.
-- The 2017 paper "Attention Is All You Need" was from a Google research team. The instructor said it was the turning point.
-- The instructor first said 2018, then corrected to 2017.
-- The instructor recommended reading the paper when there is time.
-
-### 3.18 Concept chain (96:21 to 98:10)
-- Attention, then self-attention, then multi-head attention (MHA), then the transformer architecture, then LLMs.
-- The instructor said attention is the concept, self-attention is a development of it, MHA builds on self-attention, and the transformer is the architecture that uses them.
-- Transformer architecture would be covered in depth later. For now it was a preview.
-
-### 3.19 Model versus application (98:10 to 101:49)
-- ChatGPT, Gemini, Claude, Claude Code and GPT Codex were described as applications or interfaces.
-- The models underneath are named differently: GPT-4o mini, GPT-5, Gemini Flash, Claude Sonnet and others.
-- Text is converted to numbers before the model sees it. Current models use much richer embeddings than the LSTM lab.
-- Every model has a training data set, a release date and a knowledge cutoff.
-- The instructor said the first GPT would not know events after its cutoff.
-
-### 3.20 AI, generative AI and the history chain (102:46 to 104:16)
-- AI is the broad field. Generative AI is a subset that generates responses, not only finds existing items.
-- The chain as stated: ANN, CNN (images), RNN, LSTM, attention, self-attention, transformer, LLM.
-
-### 3.21 Why LSTM and RNN still exist (105:38 to 106:30)
-- For smaller data or cases that need strict sequential processing, RNNs and LSTMs are still used, though less often.
-- The instructor said new models are built on top of earlier learning, not from scratch. The analogy: moving up a school class.
-
-### 3.22 LSTM drawbacks, summarised (106:30 to 107:30)
-- Slower as data grows.
-- Long-text context is lost.
-- Compute and GPU needs rise.
-- Information loss happens because context is lost.
-- Attention was introduced to address these.
-
-### 3.23 Attention (107:30 to 118:31)
-- **Core idea:** focus on the important words instead of remembering everything.
-- **Interview analogy:** after reading three long books over six months, you revise only the key notes a week before the interview. Attention does the same: it reads everything, then weights the important words.
-- **Example:** "The movie was very good." The instructor said "movie" and "good" get high weights. "The" gets low weight. "Very" is medium.
-- **Attention scores:** a score per word, used as a weight. The instructor used a 1 to 10 scale as a teaching aid.
-- **QKV:** the instructor said Query, Key and Value are used to compute the scores. The math was deferred to a later class. The instructor said QKV is needed to understand attention and transformers.
-- **Filtering:** words such as "the", "and" and "was" get low importance and are effectively removed from attention.
-- **Trade-off:** attention costs more computation. It does not need to hold as much in memory, so longer texts can be read.
-- The instructor said TF-IDF gives a similar kind of weighting, but attention is more advanced because it is computed in context.
-
-### 3.24 Traditional models treat all words as equal (119:02 to 120:24)
-- Traditional models were described as putting everything into memory.
-- Attention reduces the memory burden by keeping only what matters.
-- The instructor said this halves or reduces the memory issue, and it also fixes the long-context loss.
-
-### 3.25 Attention is still sequential (120:38 to 123:42)
-- The instructor said attention, as first used, is largely sequential.
-- Sequential processing is slow and needs more GPU and cost.
-- The problem with attention was processing speed, not accuracy.
-
-### 3.26 Self-attention (123:57 to 129:22)
-- **Idea:** every word looks at itself and at the other words to work out its relationship with them.
-- **Parallel processing:** all words are processed together. This is faster than word by word.
-- **Analogy 1:** a student who sets their own rank by comparing with classmates, like a GPA or CGPA, instead of waiting for a teacher to rank them.
-- **Analogy 2:** attention is like a teacher deciding the ranking. Self-attention is like each word deciding its own rank among the others.
-- **Definition given:** self-attention is a mechanism that lets each word decide which other words in the sentence matter for understanding itself.
-- QKV was described again as the calculation behind self-attention.
-
-### 3.27 Worked example: "the animal didn't cross the road because it was tired" (130:03 to 132:28)
-- The question: what does "it" refer to?
-- Self-attention scores the candidate words. "Animal" is about 90% relevant to "it". "Road" is about 50 to 60% relevant, so it is unlikely.
-- The answer is "animal".
-- Self-attention is described as the word deciding its own answer from the other words, with no third party.
-
-### 3.28 Parallel processing and speed (132:40 to 134:55)
-- Self-attention is parallel and therefore faster.
-- Long input, such as a 15-line question, does not need to be read word by word.
-- The instructor said attention alone can give the right answer in this example. The difference is speed.
-- The instructor summarised the chain: attention is largely sequential. Self-attention is parallel. Multi-head attention is to be covered the next day.
-
-### 3.29 Data size and computation (134:55 to 136:24)
-- Processing time is reduced with parallel processing. Data growth still increases computation.
-- The instructor called this a win-win: faster, but computation still depends on the data size.
-
-### 3.30 Plan for the next sessions (136:37 to 141:41)
-- Next session: multi-head attention (MHA), a brief on the transformer architecture, its history, and a brief on QKV.
-- Transformer architecture would be covered in depth later.
-- Prompt engineering starts the following week.
-- Then: LangChain, RAG (single and multi-modal), evaluation metrics, Stable Diffusion and image, audio and video models, Hugging Face, low-code platforms, and agentic AI with LangGraph.
-- The instructor said some days would be lighter, with low-code tools.
-
-### 3.31 Tools and budget (141:41 to 145:31)
-- Students will not build an LLM from scratch. The course uses hosted APIs such as OpenAI or Gemini.
-- Students were asked to buy an OpenAI API key with about $10 of credit. The instructor said this is about 1,200 rupees for the whole course.
-- A credit card is preferred. A debit card may work if it is internationally enabled. UPI does not work for this purpose.
-- The instructor said the usage depends on how many tokens the student uses.
-- The same Drive link is used for the course.
-
-### 3.32 Q&A on enterprise tooling and free tiers (145:31 to 149:16)
-- The instructor said the course uses free versions where possible. Paid versions are for the workplace.
-- Tools covered are the ones used in production, as far as possible.
-- Students who use other APIs, such as Mistral, must be able to adapt the code, because each provider's code differs.
-- The instructor said the logic is the same, but the calls differ.
-
-### 3.33 Tools in class and closing (149:16 to 152:57)
-- Jupyter will be the main tool. Colab and VS Code will also be used.
-- Python version is the most common cause of the TensorFlow errors.
-- Deprecation messages are not errors.
-- A float-object error in one student's notebook was traced to a missed encoding step. The fix was to restart the kernel and run the cells in order.
-- The instructor promised to resolve remaining issues the next day.
-
----
-
-## 4. Concept chain across both recordings
-
-1. **Text representation:** Bag of Words, then TF-IDF, then Word2Vec, then the embedding layer. Models need numbers.
-2. **Tokenizer:** builds a vocabulary of the top 5,000 words. Gives each word an ID and a frequency.
-3. **Text to sequences:** converts sentences into lists of IDs using the vocabulary.
-4. **Padding:** makes every sequence the same length (maxlen 50, zeros added in front, long sequences cut).
-5. **Embedding:** turns each ID into a 32-number vector learned during training.
-6. **LSTM:** reads the padded sequence step by step, using 32 memory units.
-7. **Dense with sigmoid:** outputs a probability between 0 and 1 for spam or ham.
-8. **Compile, train, test:** binary loss, Adam, accuracy. Five epochs. Test accuracy about 98%.
-9. **RNN and LSTM limits:** sequential, memory-bound, context lost on long texts.
-10. **Attention:** weights words by importance, using scores derived from Q, K and V.
-11. **Self-attention:** each word relates itself to all other words in parallel.
-12. **Multi-head attention:** covered in the next session.
-13. **Transformer:** the architecture built on attention. Covered in depth later.
-14. **LLMs:** large models, trained on large data, with release dates and cutoffs. Used through APIs.
-
----
-
-## 5. Key taught points for interviews
-
-- Tokenizer gives IDs. Embedding gives vectors. They are different steps.
-- Padding is needed because the LSTM expects equal-length inputs. Long inputs are truncated.
-- LSTM was not the problem. Data size grew, and sequential processing could not keep up.
-- Attention focuses on important words using scores (weights).
-- Self-attention is parallel. Attention, as first used, is largely sequential.
-- QKV is the mechanism behind the scores. Learn it before the transformer.
-- Transformer is the architecture. Self-attention is the concept. LLMs are models built on the transformer.
-- Models are not applications. ChatGPT is an app. GPT is a model.
-- Every model has a training cutoff. Newer events are not known to it.
-- BERT and GPT are both transformer-based. The instructor named them as examples of transformer models, and said details come in a later session.
-
----
-
-## 6. Setup and troubleshooting log (both recordings)
-
-| Issue | Where | Cause as explained | Fix given |
-|---|---|---|---|
-| TensorFlow not found | A 18:32 | Not installed in the active kernel | pip install tensorflow, restart kernel |
-| Kernel crashes on TensorFlow import | A 25:29 | Python version not compatible | Use a supported Python version (3.13.x reported working); separate environment |
-| Kernel not switching | A 33:55 to 37:07 | Notebook still on old kernel | Select the new kernel from the top bar; open a new notebook |
-| Windows command fails in notebook | A 50:40 | Windows command-line tool | Remove and use pip or Python commands |
-| Pandas version error | A 56:01, 61:49 | Incompatible pandas | Install a compatible version |
-| TensorFlow import warnings | A 57:31, 61:37 | Deprecation warnings | Ignore if the import works; red text means error |
-| Colab runtime issues | A 43:55 | Old runtime state | Restart runtime, then import TensorFlow |
-| Screen-share problems | A 40:09 | Host settings | Re-share, rejoin |
-| Platform link glitch | A 65:45; B 66:12 | Platform issue | Rejoin through the new dashboard link |
-| Float object in a tokenizer step | B 151:50 | Missed encoding step | Restart kernel, run cells in order |
-
----
-
-## 7. Open questions and gaps
-
-- **Dates:** confirm whether the two recordings are 25 Sep or 26 Sep. The LMS list and the player titles differ.
-- **Drive folder:** the "temp code" Word file for the day is not readable. It holds the pasted code. It should be read once the browser is signed in to Google.
-- **Code:** the class described the code but the captions do not contain it. The notebook in Drive is needed for exact lines.
-- **Model compile and fit details:** the loss name was not captured cleanly. It should be confirmed in the notebook.
-- **Threshold:** the instructor used 0.5 as the cut-off. The chosen threshold should be recorded.
-- **QKV:** deferred to a later class. The full formula is not in these two recordings.
-- **Transformer architecture:** deferred to a later session. Encoder and decoder details are not covered here.
-- **Next session:** multi-head attention, the transformer brief, and QKV basics. Notes not yet written.
-
----
-
-## 8. AI Solution Architect perspective (my addition, not taught in class)
-
-**Note:** This section is my addition. It is not from the class. It turns the taught content into architecture points for the goal role.
-
-### 8.1 Why the chain matters
-- Each step in this lab maps to a design decision a solution architect makes: vocabulary size, input length, embedding dimension, model type, and evaluation.
-- The move from LSTM to attention to transformers explains why current systems default to transformer-based models. It also explains where older models are still a good choice, such as small data and strict cost limits.
-
-### 8.2 Decision framework (extended from the class)
-
-| Option | Use when | Trade-offs |
-|---|---|---|
-| TF-IDF with a linear or Naive Bayes model | Strong baseline, small data, low cost | No word order or context |
-| Embedding and LSTM (this lab) | Custom model, moderate data, no hosted model allowed | Training and tuning; sequential, slower |
-| Fine-tuned encoder model (BERT-style) | Classification or search with labelled data | GPU cost, MLOps overhead |
-| Hosted decoder LLM with prompting | Generation, assistants, fast start | Per-call cost, latency, privacy review, vendor dependency |
-| RAG on a hosted LLM | Answers grounded in company or recent data | Retrieval quality, indexing, evaluation |
-
-Rule of thumb: start with a simple baseline and measure. Move up only when the measured gap justifies the cost.
-
-### 8.3 Preprocessing as an artifact
-- The tokenizer's vocabulary is part of the model. Save it with the model. A different tokenizer at serving time is a common production failure.
-- Fit the tokenizer on training data only, after the split. Fitting on all data leaks test information.
-- Decide what happens to unseen words at inference. Use an out-of-vocabulary token.
-- Choose maxlen with memory, latency and truncation in mind. Truncation silently drops data.
-- Keep the padding side and value identical in training and serving.
-
-### 8.4 Model settings as design choices
-- `input_dim` must match the tokenizer vocabulary size. A mismatch is a common bug.
-- `output_dim` (embedding size) and LSTM units trade capacity for compute. Pick them from a measured validation curve, not by default.
-- Dropout and early stopping are standard controls against overfitting. The class mentioned dropout only briefly.
-- Sigmoid with a 0.5 threshold is a convention. The threshold should be set from business cost, not habit.
-
-### 8.5 Evaluation beyond accuracy
-- Accuracy can hide poor performance on imbalanced data. Spam is often imbalanced. Report precision, recall, F1 and a confusion matrix.
-- Weigh false positives (legitimate mail marked as spam) against false negatives (spam reaching the inbox). The threshold should follow that cost.
-- A 98% test accuracy is a useful number only with the class balance and the baseline alongside it.
-- Keep a held-out test set that is never used for tuning.
-
-### 8.6 Reproducibility and environment
-- Session problems were mostly environment problems: Python version, package versions, kernel selection, and Colab versus local.
-- Pin Python and package versions in a requirements file or environment file. Use one environment per project.
-- Record the working Python version. The class showed that "works for one student" is not enough.
-- Package the model, tokenizer and environment together for deployment.
-
-### 8.7 LLM risk controls (from the taught drawbacks)
-- **Hallucination:** grounding (RAG), citations, confidence checks, human review for high-risk answers.
-- **Knowledge cutoff:** retrieval for recent data. Tell users the model's knowledge limit.
-- **Privacy:** check what data is sent to a hosted API. Apply redaction and data-retention terms.
-- **Cost:** API usage is metered. Track tokens per request and set limits.
-- **Vendor dependency:** the class said code differs by provider. Abstract the provider behind an internal interface.
-
-### 8.8 Suggested study exercises
-1. Rebuild the spam classifier three ways: Naive Bayes, this LSTM, and a hosted model with a prompt. Compare accuracy, precision, recall, cost and latency.
-2. Write a one-page decision record for when to use each option in section 8.2.
-3. Add a validation split and early stopping to the LSTM. Plot the curves.
-4. Add mask_zero and compare training time and accuracy with and without it.
-5. After the RAG and LangChain sessions, build a small RAG prototype and measure answer grounding.
-
----
-
-## 9. Next steps
-
-- Confirm the dates for the two recordings (25 Sep or 26 Sep).
-- Sign in to Google in the built-in browser, then read the "temp code" Word file for the day and the rough line-by-line document.
-- Read the notebook for exact code lines: model compile, fit and evaluate.
-- Write the next session notes once the multi-head attention class is recorded.
+Confirm the date: the LMS shows 25 Sep, the player titles 26 Sep. Read the Drive folders "26th sep -LSTM" and "26thsep - GENAI INTRO" once signed in to Google, to add the exact code lines and the instructor's line-by-line notes. The next class covers multi-head attention, positional encoding and QKV in more depth, and those notes are still to be written.
