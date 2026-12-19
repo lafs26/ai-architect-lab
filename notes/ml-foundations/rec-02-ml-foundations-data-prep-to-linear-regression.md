@@ -121,8 +121,6 @@ flowchart TD
 
 **Correction or clarification (SMOTE and the lesson's example).** The lesson called the new point "not a copy". That is correct: it is a new point on the line segment between two minority points. The lesson also said SMOTE is applied to the output column. It is applied to the features with the label kept. The "output column" in the lesson refers to the label that defines the classes.
 
-**Correction or clarification (the Shanghai example in recording 1).** Not in this recording. Ignore.
-
 ⚠️ **GAP: SMOTE must be applied after the train and test split.** Applying it before the split leaks synthetic copies of test rows into training. The lesson did not state this rule. Apply resampling to the training fold only.
 
 ⚠️ **GAP: SMOTE and time or leakage in other data types.** Not covered.
