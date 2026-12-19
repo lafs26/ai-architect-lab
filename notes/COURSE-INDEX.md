@@ -78,7 +78,7 @@
 | 31 | LangChain_LCEL_Parsers_Pydantic_and_Document_Loaders | Oct 30 | First chain (prompt, model, parser), CSV/datetime/JSON/Pydantic parsers, document loaders (text, PDF, CSV, web, directory) | **Read**: notes/2026-10-30-langchain-output-parsers-pydantic-and-document-loaders.md |
 | 32 | Text_Splitters_Embeddings_and_Vector_Stores | Nov 1 per transcript (LMS listing says Oct 31; confirm) | Why split, chunk size and overlap, character and recursive splitters, embed_query vs embed_documents, OpenAI dimensions, FAISS similarity search | **Read**: notes/2026-11-01-text-splitters-embeddings-and-vector-stores.md |
 | 33 | LangChain_Retriever_and_RAG_Concepts | Nov 14 (transcript; LMS says Nov 13 to 14; confirm) | Retrievers, similarity search (cosine, Euclidean, dot product), top-k, as_retriever, why RAG, indexing and RAG pipelines | **Read**: notes/2026-11-14-retrievers-similarity-search-and-rag-architecture.md |
-| 34 | RAG_Architecture_and_Text_Processing_Deep_Dive | Nov 14 | RAG with LangChain, embedding models, vector DB | Summary (Nov 14) |
+| 34 | RAG_Architecture_and_Text_Processing_Deep_Dive | Nov 15 (transcript folder says 15th November; LMS listed Nov 14; confirm) | Tokenization vs chunking vs embedding, vector store metadata, tiktoken, more loaders (SRT, CSV, GitHub, Markdown, unstructured, JSON jq, PDF), language/Markdown/token splitters, Dify intro | **Read**: notes/2026-11-15-tokenization-loaders-and-code-markdown-token-splitters.md |
 | 35 | RAG_Implementation_From_Student_Projects_to_Multimodal_Systems | Nov 20 | Project demos, RAG workflow with Colab, LangChain, Chroma | Summary (Nov 20) |
 | 36 | Multimodal_RAG_with_PDFs_Tables_Text_and_Images | Nov 21 (inferred) | Multimodal RAG inputs: PDFs, tables, images | Summary (Nov 21 logistics) |
 | 37 | Multimodal_RAG_Pipeline_Training | Nov 27 | Retrieval, augmentation, generation over text, images and tables; prompt design | Summary (Nov 27) |
@@ -149,7 +149,7 @@
 ## Part E: Next actions
 
 1. Confirm the 16 and 17 Oct dates from the LMS header or the Drive folders (the "18th oct - VSCODE" folder may be one of them). Locate the Drive folders for 10, 11, 16, 17 and 24 Oct.
-1a. Recordings 30 to 33 are read. Next: recording 34 (RAG architecture, text processing) and onward. Recordings 34 to 40 and the Phase F sessions are still unread.
+1a. Recordings 30 to 34 are read. Next: recording 35 (RAG implementation, projects, multimodal) and onward. Recordings 35 to 40 and the Phase F sessions are still unread.
 2. Open recordings 3, 4, 5, 6, 7, 8, 14, 15, 23, 24 and 32 in the LMS and fill their titles and summaries here.
 3. Write notes for Phase A to E in the concept-first, diagram format. Start with Phase A, since it is the base for the ML section.
 4. Write notes for Phase F as each class is held.
