@@ -86,6 +86,7 @@
 | 39 | AI_Tools_and_RAG_Evaluation_Demo | Dec 4 | Student demos, golden dataset with DeepEval synthesizer, batch evaluation, Stable Diffusion concept, Hugging Face models | **Read** [notes](notes/2026-12-04-golden-datasets-synthetic-test-cases-and-stable-diffusion-basics.md) |
 | 40 | In-depth_Technical_Review_of_Stable_Diffusion_and_Transformers | Dec 5 | Stable Diffusion code, autoregressive vs autoencoding, RNN to transformer history, encoder-decoder, cross-attention | **Read** [notes](notes/2026-12-05-transformers-autoregressive-vs-autoencoding-and-attention-history.md) |
 | 41 | QKV_and_BERT_Training | Dec 12 | Static vs contextual embeddings, query/key/value, attention scores and softmax, BERT base and large, WordPiece, MLM 80/10/10, NSP, data exposure question | **Read** [notes](notes/2026-12-12-qkv-attention-bert-architecture-and-pretraining.md) |
+| 42 | Transformer_Evaluation_Metrics_and_HF_Tasks | Dec 13 | Perplexity, BLEU, METEOR, ROUGE and ROUGE-L, GLUE and SuperGLUE, Hugging Face pipelines (sentiment, QA, summarisation, NER, translation), sentence embeddings, FLUX gated access, student RAG project | **Read** [notes](notes/2026-12-13-transformer-evaluation-metrics-and-hugging-face-pipelines.md) |
 
 ### Phase F: Transformers in depth and evaluation (in progress)
 
@@ -150,7 +151,7 @@
 ## Part E: Next actions
 
 1. Confirm the 16 and 17 Oct dates from the LMS header or the Drive folders (the "18th oct - VSCODE" folder may be one of them). Locate the Drive folders for 10, 11, 16, 17 and 24 Oct.
-1a. Recordings 30 to 41 are read. Next: recording 42 (transformer evaluation metrics, 13 Dec) and onward. Phase F sessions after 41 are still unread.
+1a. Recordings 30 to 42 are read. Next: recording 43 (fine-tuning, PEFT, LoRA and QLoRA) and onward. Phase F sessions after 42 are still unread.
 2. Open recordings 3, 4, 5, 6, 7, 8, 14, 15, 23, 24 and 32 in the LMS and fill their titles and summaries here.
 3. Write notes for Phase A to E in the concept-first, diagram format. Start with Phase A, since it is the base for the ML section.
 4. Write notes for Phase F as each class is held.
