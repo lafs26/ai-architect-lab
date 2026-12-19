@@ -111,7 +111,7 @@ The class added a sidebar with a text input for the Gemini API key, using a pass
 
 The instructor's note: the sidebar validation in class only checked that something was typed. A typed wrong key passed the check and failed later, with an error when the model was called. A real check would call a cheap endpoint before saving the key.
 
-**Correction or clarification.** The instructor said Gemini keys have no typical prefix, while OpenAI keys start with `sk`. Gemini AI Studio keys commonly start with `AIza`. Check the key format in your own account, and never commit a key to a repository. The repository rule for this course is to grep for `AIza` before each commit.
+**Correction or clarification.** The instructor said Gemini keys have no typical prefix, while OpenAI keys start with `sk`. Gemini AI Studio keys commonly start with `Google-key prefix`. Check the key format in your own account, and never commit a key to a repository. The repository rule for this course is to grep for `Google-key prefix` before each commit.
 
 ---
 
