@@ -99,7 +99,7 @@ Use `tiktoken` like this:
 
 The class used an online chunking visualiser:
 - With chunk size 25 and overlap 0, a 2,568-character text produced 107 chunks. The average size was 24.8.
-- With a short sentence (89 characters), chunk size 25 and overlap 5 gave 4 chunks with a character splitter and 5 with a character splitter at a different setting. The recursive splitter produced about 4 chunks with better breaks.
+- With a short passage (89 characters) and chunk size 25, the class got 4 chunks. With overlap 5 and the character splitter it got 5 chunks. The recursive splitter, with overlap 5, produced about 4 chunks with better breaks.
 
 The point the instructor made: the character splitter can cut in the middle of a word, while the recursive splitter prefers paragraph, sentence and word breaks. The earlier note (14 Nov, and the 1 Nov note) has the full rules.
 
