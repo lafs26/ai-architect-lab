@@ -262,7 +262,7 @@ The second pre-training objective is binary. The model receives two sentences, w
 - Pass: you can explain each `##` piece.
 
 **Exercise 4: MLM (30 minutes).** Mask 15 percent of a 100-token sentence using the 80/10/10 rule. Count the masked, random and unchanged tokens.
-- Pass: your counts are 15, 12, 2 and 1 for a 100-token input (about), and you can say why.
+- Pass: for a 100-token input, about 15 positions are selected, about 12 are replaced with `[MASK]`, and about 1 or 2 each are random and unchanged. The exact split depends on the random draw, and you can say why the rule is applied to the selected positions only.
 
 **Exercise 5: Architecture table (20 minutes).** From a BERT model card, write the layer count, head count, hidden size and parameter count for base and large.
 - Pass: the numbers match the lesson's table, or you can explain the difference.
