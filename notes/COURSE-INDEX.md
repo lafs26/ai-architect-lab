@@ -83,7 +83,7 @@
 | 36 | Multimodal_RAG_with_PDFs_Tables_Text_and_Images | Nov 21 (inferred; transcript undated; confirm) | Table HTML to Markdown, image Base64 and vision summaries, text and table summaries, Chroma plus Redis multi-vector retriever, image display, separating results by type | **Read**: notes/2026-11-21-multimodal-rag-tables-images-summaries-and-multi-vector-retriever.md |
 | 37 | Multimodal_RAG_Pipeline_Training | Nov 27 | Multimodal RAG chain (item getter, runnable pass-through and lambda, augmentation prompt, retrieval and final chains), image-splitting gap, similarity thresholds, retrieval metrics (contextual precision, recall, relevancy) | **Read**: notes/2026-11-27-multimodal-rag-chain-and-retrieval-evaluation-metrics.md |
 | 38 | RAG_Evaluation_Metrics_and_Pipeline_Training | Nov 28 | Generator metrics (answer relevancy, faithfulness, hallucination, G-Eval custom judge), DeepEval test cases, forced-failure testing, threshold retriever walkthrough | **Read**: notes/2026-11-28-generator-metrics-deepeval-and-rag-evaluation-code.md |
-| 39 | AI_Tools_and_RAG_Evaluation_Demo | Dec 4 | Summarizer demo with adjustable length, email generator, tools | Summary (Dec 4) |
+| 39 | AI_Tools_and_RAG_Evaluation_Demo | Dec 4 | Student demos, golden dataset with DeepEval synthesizer, batch evaluation, Stable Diffusion concept, Hugging Face models | **Read** [notes](notes/2026-12-04-golden-datasets-synthetic-test-cases-and-stable-diffusion-basics.md) |
 | 40 | In-depth_Technical_Review_of_Stable_Diffusion_and_Transformers | Dec 5 | Hugging Face diffusers, Stable Diffusion, transformers concepts | Summary (Dec 5) |
 
 ### Phase F: Transformers in depth and evaluation (in progress)
@@ -149,7 +149,7 @@
 ## Part E: Next actions
 
 1. Confirm the 16 and 17 Oct dates from the LMS header or the Drive folders (the "18th oct - VSCODE" folder may be one of them). Locate the Drive folders for 10, 11, 16, 17 and 24 Oct.
-1a. Recordings 30 to 38 are read. Next: recording 39 (AI tools and RAG evaluation demo) and onward. Recordings 39 to 40 and the Phase F sessions are still unread.
+1a. Recordings 30 to 39 are read. Next: recording 40 (Stable Diffusion and transformers review) and onward. Recording 40 and the Phase F sessions are still unread.
 2. Open recordings 3, 4, 5, 6, 7, 8, 14, 15, 23, 24 and 32 in the LMS and fill their titles and summaries here.
 3. Write notes for Phase A to E in the concept-first, diagram format. Start with Phase A, since it is the base for the ML section.
 4. Write notes for Phase F as each class is held.
