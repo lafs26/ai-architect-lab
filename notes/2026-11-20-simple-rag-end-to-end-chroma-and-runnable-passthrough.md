@@ -42,7 +42,7 @@ The instructor's point: the indexing part is built once, and the question-answer
 - Pin versions. The instructor said the newest releases of LangChain, OpenAI and Chroma did not work together in the week of the class, so he hardcoded versions for the course. Use the pinned versions in the course requirements file.
 - Use the OpenAI key from a Colab secret or an environment variable. Do not write it into a cell.
 
-**Correction or clarification (key handling).** The class pasted the key into the notebook. For a shared notebook, store the key in Colab's secrets panel or an environment variable and never commit it. The earlier 19 Dec note has the grep check for `AIza`-style keys; the same caution applies to OpenAI keys (`sk-`).
+**Correction or clarification (key handling).** The class pasted the key into the notebook. For a shared notebook, store the key in Colab's secrets panel or an environment variable and never commit it. The earlier 19 Dec note has the grep check for `Google-key prefix`-style keys; the same caution applies to OpenAI keys (`sk-`).
 
 **Correction or clarification (key error).** The instructor said that after repeated use an OpenAI key can start failing, and that a new key fixes it without new payment. Check the error message first. A wrong key, extra spaces, or an expired project key each have different fixes.
 

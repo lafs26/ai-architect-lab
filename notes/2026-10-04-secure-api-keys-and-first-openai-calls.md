@@ -65,7 +65,7 @@ sequenceDiagram
 
 **Correction or clarification.** The instructor said the environment variable lives "at the operating system level and not the Python level". This is accurate: it is set in the OS process environment, and Python reads it. The instructor also said "it is no longer connected to the path". The variable can be set in the shell, in an IDE, or in a `.env` file loaded by a library. A `.env` file is a file on disk, so it needs the same care as Method 2 and must be excluded from Git.
 
-**[Added] Practice for your repo.** Use a `.env` file with a library such as `python-dotenv`, add `.env` to `.gitignore`, and never print the key. Run `grep -r "AIza\|sk-" .` before any commit to check for keys. The StudyBuddy hands-on guide (2026-12-19) uses the same rule.
+**[Added] Practice for your repo.** Use a `.env` file with a library such as `python-dotenv`, add `.env` to `.gitignore`, and never print the key. Run `grep -r "Google-key prefix\|sk-" .` before any commit to check for keys. The StudyBuddy hands-on guide (2026-12-19) uses the same rule.
 
 ---
 

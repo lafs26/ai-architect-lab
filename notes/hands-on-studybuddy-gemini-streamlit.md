@@ -412,7 +412,7 @@ SYSTEM = GROUNDED_RULES + NOTES
 - [ ] Clear chat resets the conversation.
 - [ ] At least three questions answered from the notes, each citing the correct file.
 - [ ] At least one question the notes do not cover gets the refusal sentence.
-- [ ] The API key is not written in any file (`grep -r "AIza" .` returns nothing; the key starts with `AIza`).
+- [ ] The API key is not written in any file (`grep -r "Google-key prefix" .` returns nothing; the key starts with `Google-key prefix`).
 - [ ] You can explain, in two sentences each: why the history is resent, and why the system instruction is the first thing to check when output is wrong.
 
 ---
