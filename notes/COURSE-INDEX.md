@@ -80,7 +80,7 @@
 | 33 | LangChain_Retriever_and_RAG_Concepts | Nov 14 (transcript; LMS says Nov 13 to 14; confirm) | Retrievers, similarity search (cosine, Euclidean, dot product), top-k, as_retriever, why RAG, indexing and RAG pipelines | **Read**: notes/2026-11-14-retrievers-similarity-search-and-rag-architecture.md |
 | 34 | RAG_Architecture_and_Text_Processing_Deep_Dive | Nov 15 (transcript folder says 15th November; LMS listed Nov 14; confirm) | Tokenization vs chunking vs embedding, vector store metadata, tiktoken, more loaders (SRT, CSV, GitHub, Markdown, unstructured, JSON jq, PDF), language/Markdown/token splitters, Dify intro | **Read**: notes/2026-11-15-tokenization-loaders-and-code-markdown-token-splitters.md |
 | 35 | RAG_Implementation_From_Student_Projects_to_Multimodal_Systems | Nov 20 (index; transcript undated; confirm) | Project demos, simple RAG in Colab (JSON and PDF loading, Chroma with cosine, retriever, augmentation, RunnablePassthrough), unstructured PDF loader preview | **Read**: notes/2026-11-20-simple-rag-end-to-end-chroma-and-runnable-passthrough.md |
-| 36 | Multimodal_RAG_with_PDFs_Tables_Text_and_Images | Nov 21 (inferred) | Multimodal RAG inputs: PDFs, tables, images | Summary (Nov 21 logistics) |
+| 36 | Multimodal_RAG_with_PDFs_Tables_Text_and_Images | Nov 21 (inferred; transcript undated; confirm) | Table HTML to Markdown, image Base64 and vision summaries, text and table summaries, Chroma plus Redis multi-vector retriever, image display, separating results by type | **Read**: notes/2026-11-21-multimodal-rag-tables-images-summaries-and-multi-vector-retriever.md |
 | 37 | Multimodal_RAG_Pipeline_Training | Nov 27 | Retrieval, augmentation, generation over text, images and tables; prompt design | Summary (Nov 27) |
 | 38 | RAG_Evaluation_Metrics_and_Pipeline_Training | Nov 28 | Evaluation metrics for generator and retriever | Summary (Nov 28) |
 | 39 | AI_Tools_and_RAG_Evaluation_Demo | Dec 4 | Summarizer demo with adjustable length, email generator, tools | Summary (Dec 4) |
@@ -149,7 +149,7 @@
 ## Part E: Next actions
 
 1. Confirm the 16 and 17 Oct dates from the LMS header or the Drive folders (the "18th oct - VSCODE" folder may be one of them). Locate the Drive folders for 10, 11, 16, 17 and 24 Oct.
-1a. Recordings 30 to 35 are read. Next: recording 36 (multimodal RAG inputs) and onward. Recordings 36 to 40 and the Phase F sessions are still unread.
+1a. Recordings 30 to 36 are read. Next: recording 37 (multimodal RAG pipeline) and onward. Recordings 37 to 40 and the Phase F sessions are still unread.
 2. Open recordings 3, 4, 5, 6, 7, 8, 14, 15, 23, 24 and 32 in the LMS and fill their titles and summaries here.
 3. Write notes for Phase A to E in the concept-first, diagram format. Start with Phase A, since it is the base for the ML section.
 4. Write notes for Phase F as each class is held.
