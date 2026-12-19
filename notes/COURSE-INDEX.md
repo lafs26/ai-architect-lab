@@ -62,13 +62,13 @@
 
 | No. | LMS title | Date | Topics | Status |
 |---|---|---|---|---|
-| 23 | OpenAI_API_Setup_and_Prompt_Engineering_Guide | Oct 2 to 3 | OpenAI key and billing, first prompts | Summary (Oct 2) |
-| 24 | Secure_Prompt_Engineering_with_OpenAI_and_Gemini_APIs | Oct 3 to 4 | Prompt roles, secure key handling | Pending |
-| 25 | Learnvista_Prompt_Engineering_Training_Essentials | Oct 9 (inferred) | Roles (system, user, assistant), tonality, personality | Summary (Oct 9) |
-| 26 | Gemini_API_Setup_and_Secure_Development_Guide | Oct 10 | Gemini API key via Google AI Studio | Summary (Oct 10) |
-| 27 | Prompt_Engineering_and_AI_Chatbot_Development_Workshop | Oct 16 | Chatbot with OpenAI, roles, memory | Summary (Oct 16) |
-| 28 | AI_Chatbot_Development_with_Streamlit_and_Gemini | Oct 17 | Streamlit front-end, session state, Gemini chatbot, Python PATH setup | Summary (Oct 17) |
-| 29 | Sentiment_Analysis_with_Gemini_and_LangChain_Integration | Oct 23 | Gemini sentiment app, LangChain model-agnostic design, OpenAI vs Gemini calls | Summary (Oct 23) |
+| 23 | OpenAI_API_Setup_and_Prompt_Engineering_Guide | Oct 3 (Sat) | OpenAI key and billing, roles and persona, zero-shot and few-shot, output structuring | **Read**: notes/2026-10-03-openai-api-setup-and-prompt-engineering-basics.md |
+| 24 | Secure_Prompt_Engineering_with_OpenAI_and_Gemini_APIs | Oct 4 (Sun) | Three key-handling methods, first OpenAI calls, embeddings, image generation, cost | **Read**: notes/2026-10-04-secure-api-keys-and-first-openai-calls.md |
+| 25 | Learnvista_Prompt_Engineering_Training_Essentials | Oct 10 (Sat) | Reusable get_completion function, sentiment and pairing, Titanic code, SQL, chain of thought | **Read**: notes/2026-10-10-prompt-task-patterns-roles-and-chain-of-thought.md |
+| 26 | Gemini_API_Setup_and_Secure_Development_Guide | Oct 11 (Sun) | Gemini key and SDK, generate_content, free-tier limits, closed and open domain, summarisation, data safety | **Read**: notes/2026-10-11-gemini-api-closed-open-domain-and-summarisation.md |
+| 27 | Prompt_Engineering_and_AI_Chatbot_Development_Workshop | Oct 16 (unconfirmed) | Chat loop, exit words, memory via history list, system/user/assistant roles, flipped interaction, LangChain overview, first Streamlit app | **Read**: notes/2026-10-16-chatbot-memory-roles-flipped-interaction-langchain-streamlit.md |
+| 28 | AI_Chatbot_Development_with_Streamlit_and_Gemini | Oct 17 (unconfirmed) | Streamlit rerun model, session state, history sent per call, sidebar key, Gemini client, troubleshooting | **Read**: notes/2026-10-17-streamlit-chat-ui-session-state-and-gemini.md (final lines garbled) |
+| 29 | Sentiment_Analysis_with_Gemini_and_LangChain_Integration | Oct 24 (Sat; transcript confirms) | Gemini sentiment app, deprecated SDK fix, LangChain architecture, model agnostic, basic vs chat models, prompt vs template | **Read**: notes/2026-10-24-gemini-sentiment-app-langchain-architecture-prompt-templates.md |
 
 ### Phase E: LangChain and RAG
 
@@ -135,11 +135,21 @@
 
 - `notes/2026-09-25-two-recordings-lstm-lab-and-genai-intro.md`: LSTM lab, attention, self-attention, transformers, LLMs (recordings 21 and 22).
 - `notes/session-21-lstm-to-transformers.md`: earlier session 21 notes (committed previously). Check it against the notes file above before using.
+- `notes/2026-10-03-openai-api-setup-and-prompt-engineering-basics.md`: recording 23.
+- `notes/2026-10-04-secure-api-keys-and-first-openai-calls.md`: recording 24.
+- `notes/2026-10-10-prompt-task-patterns-roles-and-chain-of-thought.md`: recording 25.
+- `notes/2026-10-11-gemini-api-closed-open-domain-and-summarisation.md`: recording 26.
+- `notes/2026-10-16-chatbot-memory-roles-flipped-interaction-langchain-streamlit.md`: recording 27 (date unconfirmed).
+- `notes/2026-10-17-streamlit-chat-ui-session-state-and-gemini.md`: recording 28 (date unconfirmed).
+- `notes/2026-10-24-gemini-sentiment-app-langchain-architecture-prompt-templates.md`: recording 29.
+- `notes/2026-09-26-genai-intro-attention-to-llms.md`: 26 Sep class (recording 22).
+- `notes/hands-on-studybuddy-gemini-streamlit.md`: 19 Dec hands-on guide.
 - `notes/COURSE-INDEX.md`: this file.
 
 ## Part E: Next actions
 
-1. Sign in to Google in the built-in browser so the Drive day folders can be read and added to the matching recording rows.
+1. Confirm the 16 and 17 Oct dates from the LMS header or the Drive folders (the "18th oct - VSCODE" folder may be one of them). Locate the Drive folders for 10, 11, 16, 17 and 24 Oct.
+1a. Read recording 30 (Oct 24 per the LMS listing; check the header) and onward. Recordings 30 to 40 and the Phase F sessions are still unread.
 2. Open recordings 3, 4, 5, 6, 7, 8, 14, 15, 23, 24 and 32 in the LMS and fill their titles and summaries here.
 3. Write notes for Phase A to E in the concept-first, diagram format. Start with Phase A, since it is the base for the ML section.
 4. Write notes for Phase F as each class is held.
