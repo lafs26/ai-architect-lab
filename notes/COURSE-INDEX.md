@@ -74,7 +74,7 @@
 
 | No. | LMS title | Date | Topics | Status |
 |---|---|---|---|---|
-| 30 | LangChain_Prompt_Engineering_Essentials | Oct 24 | Models, prompts, output parsers, chains, static vs template vs chat prompt templates, invoke | Summary (Oct 24) |
+| 30 | LangChain_Prompt_Engineering_Essentials | Oct 24 per LMS (transcript suggests Oct 25; confirm) | Models, invoke, static vs template vs chat prompt templates, format methods, LCEL intro | **Read**: notes/2026-10-25-langchain-models-prompts-templates-and-lcel-intro.md |
 | 31 | LangChain_LCEL_Parsers_Pydantic_and_Document_Loaders | Oct 30 | Output parsers (CSV, JSON, Pydantic), document loaders | Summary (Oct 30) |
 | 32 | *(no title on LMS)* | Oct 31 (inferred) | Text splitting, chunk size, chunk overlap, recursive character splitter, embeddings, vector stores | Summary (Oct 31). Gap: no title |
 | 33 | LangChain_Retriever_and_RAG_Concepts | Nov 13 to 14 | Retrievers, similarity search, RAG architecture | Summary (Nov 13) |
@@ -149,7 +149,7 @@
 ## Part E: Next actions
 
 1. Confirm the 16 and 17 Oct dates from the LMS header or the Drive folders (the "18th oct - VSCODE" folder may be one of them). Locate the Drive folders for 10, 11, 16, 17 and 24 Oct.
-1a. Read recording 30 (Oct 24 per the LMS listing; check the header) and onward. Recordings 30 to 40 and the Phase F sessions are still unread.
+1a. Recording 30 is read. Next: recording 31 (LCEL, output parsers, Pydantic, document loaders; Oct 30) and onward. Recordings 31 to 40 and the Phase F sessions are still unread.
 2. Open recordings 3, 4, 5, 6, 7, 8, 14, 15, 23, 24 and 32 in the LMS and fill their titles and summaries here.
 3. Write notes for Phase A to E in the concept-first, diagram format. Start with Phase A, since it is the base for the ML section.
 4. Write notes for Phase F as each class is held.
