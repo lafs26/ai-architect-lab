@@ -1,6 +1,6 @@
 # 17 Oct 2026: Streamlit Chat Front End, Session State, Message History, and a Gemini Version
 
-**Lesson date:** Saturday 17 Oct 2026 (inferred from the LMS listing and the Drive folder sequence; confirm against the LMS date header)
+**Lesson date:** Not confirmed. Tentatively 17 Oct 2026, from the earlier LMS listing. Check the LMS date header and the Drive folder list before relying on this date, because the session dates in the Drive folder names do not match this file's name.
 **LMS recording:** 28, "AI_Chatbot_Development_with_Streamlit_and_Gemini" (about 3 h 22 min, 121,078 characters of transcript)
 **Status:** Transcript read to the end. The last few hundred lines of the transcript are garbled by the recording, so the final VS Code virtual environment steps are written from the instructor's words only, not from full text. Corrections are labelled.
 

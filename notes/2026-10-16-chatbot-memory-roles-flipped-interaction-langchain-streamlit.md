@@ -1,6 +1,6 @@
 # 16 Oct 2026: Chatbot Loop, Memory, System and Assistant Roles, Flipped Interaction, LangChain Overview, and a First Streamlit App
 
-**Lesson date:** Friday 16 Oct 2026 (inferred from the LMS listing and the Drive folder sequence; confirm against the LMS date header)
+**Lesson date:** Not confirmed. Tentatively 16 Oct 2026, from the earlier LMS listing. The Drive folder "18th oct - VSCODE" may belong to this session, so check the LMS date header and the Drive folder before relying on this date.
 **LMS recording:** 27, "Prompt_Engineering_and_AI_Chatbot_Development_Workshop" (about 3 h 13 min, 123,201 characters of transcript)
 **Status:** Full transcript read. The session was disrupted by the instructor's network and power problems, so the first hour and a break are partly repeated. Concepts below are written as prose, with diagrams. Corrections are labelled.
 
