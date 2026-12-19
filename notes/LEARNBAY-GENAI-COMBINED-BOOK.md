@@ -78,7 +78,7 @@ Labels become 0 (ham) and 1 (spam). Null rows are dropped. The message text is X
 flowchart LR
     R[Raw messages + labels] --> L[Encode labels<br/>spam=1, ham=0]
     L --> N[Drop nulls]
-    N --> S[Split 80/20<br/>train | test]
+    N --> S["Split 80/20<br/>train or test"]
     S --> T[Fit tokenizer<br/>on TRAIN text only]
     T --> Q[Text to sequences<br/>both sets]
     Q --> P[Pad to length 50]
@@ -2557,7 +2557,7 @@ The class code showed the same flow with two lines changed for each provider: th
 
 ```mermaid
 flowchart TD
-    A[Models: chat LLM object] --> C[Chain: prompt | model | parser]
+    A[Models: chat LLM object] --> C["Chain: prompt, model, parser"]
     B[Input logic: prompt or template] --> C
     C --> D[Output parser]
     E[Memory] -. added when needed .-> B
@@ -3748,7 +3748,7 @@ RAG has two pipelines.
 
 ```mermaid
 flowchart TB
-    subgraph Indexing pipeline: build the knowledge base, rerun when the source changes
+    subgraph IDX["Indexing pipeline: build the knowledge base, rerun when the source changes"]
     S1[Source: PDF, CSV, web, database] --> S2[Document loader]
     S2 --> S3[Text splitter]
     S3 --> S4[Embedding model: call 1]
