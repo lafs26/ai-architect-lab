@@ -76,7 +76,7 @@
 |---|---|---|---|---|
 | 30 | LangChain_Prompt_Engineering_Essentials | Oct 24 per LMS (transcript suggests Oct 25; confirm) | Models, invoke, static vs template vs chat prompt templates, format methods, LCEL intro | **Read**: notes/2026-10-25-langchain-models-prompts-templates-and-lcel-intro.md |
 | 31 | LangChain_LCEL_Parsers_Pydantic_and_Document_Loaders | Oct 30 | First chain (prompt, model, parser), CSV/datetime/JSON/Pydantic parsers, document loaders (text, PDF, CSV, web, directory) | **Read**: notes/2026-10-30-langchain-output-parsers-pydantic-and-document-loaders.md |
-| 32 | *(no title on LMS)* | Oct 31 (inferred) | Text splitting, chunk size, chunk overlap, recursive character splitter, embeddings, vector stores | Summary (Oct 31). Gap: no title |
+| 32 | Text_Splitters_Embeddings_and_Vector_Stores | Nov 1 per transcript (LMS listing says Oct 31; confirm) | Why split, chunk size and overlap, character and recursive splitters, embed_query vs embed_documents, OpenAI dimensions, FAISS similarity search | **Read**: notes/2026-11-01-text-splitters-embeddings-and-vector-stores.md |
 | 33 | LangChain_Retriever_and_RAG_Concepts | Nov 13 to 14 | Retrievers, similarity search, RAG architecture | Summary (Nov 13) |
 | 34 | RAG_Architecture_and_Text_Processing_Deep_Dive | Nov 14 | RAG with LangChain, embedding models, vector DB | Summary (Nov 14) |
 | 35 | RAG_Implementation_From_Student_Projects_to_Multimodal_Systems | Nov 20 | Project demos, RAG workflow with Colab, LangChain, Chroma | Summary (Nov 20) |
@@ -149,7 +149,7 @@
 ## Part E: Next actions
 
 1. Confirm the 16 and 17 Oct dates from the LMS header or the Drive folders (the "18th oct - VSCODE" folder may be one of them). Locate the Drive folders for 10, 11, 16, 17 and 24 Oct.
-1a. Recordings 30 and 31 are read. Next: recording 32 (text splitting, embeddings, vector stores) and onward. Recordings 32 to 40 and the Phase F sessions are still unread.
+1a. Recordings 30, 31 and 32 are read. Next: recording 33 (retrievers, RAG concepts) and onward. Recordings 33 to 40 and the Phase F sessions are still unread.
 2. Open recordings 3, 4, 5, 6, 7, 8, 14, 15, 23, 24 and 32 in the LMS and fill their titles and summaries here.
 3. Write notes for Phase A to E in the concept-first, diagram format. Start with Phase A, since it is the base for the ML section.
 4. Write notes for Phase F as each class is held.
